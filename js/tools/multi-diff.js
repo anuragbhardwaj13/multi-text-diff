@@ -35,7 +35,7 @@ export default class MultiDiffTool {
           background: var(--bg-secondary);
           border: 1px solid var(--border-color);
           border-radius: 12px;
-          overflow: hidden;
+          position: relative;
         }
         
         .diff-text-header {
@@ -66,6 +66,11 @@ export default class MultiDiffTool {
           padding: 0.25rem 0.5rem;
           border-radius: 4px;
           transition: all 0.2s;
+          visibility: hidden;
+        }
+        
+        .diff-remove-btn.is-visible {
+          visibility: visible;
         }
         
         .diff-remove-btn:hover {
@@ -85,6 +90,11 @@ export default class MultiDiffTool {
           outline: none;
           background: var(--bg-primary);
           color: var(--text-primary);
+        }
+        
+        .diff-textarea::selection {
+          background: #fef08a;
+          color: inherit;
         }
         
         .diff-btn {
@@ -227,6 +237,39 @@ export default class MultiDiffTool {
         [data-theme="dark"] .word-diff-change {
           background: rgba(234, 179, 8, 0.4);
         }
+
+        .diff-search {
+          display: none;
+          gap: 0.5rem;
+          align-items: center;
+          padding: 0.75rem 1rem 1rem;
+          background: var(--bg-secondary);
+          border-top: 1px solid var(--border-color);
+          flex-wrap: wrap;
+        }
+
+        .diff-search-input {
+          flex: 1;
+          min-width: 180px;
+          padding: 0.5rem 0.75rem;
+          border: 1px solid var(--border-color);
+          border-radius: 6px;
+          background: var(--bg-primary);
+          color: var(--text-primary);
+        }
+
+        .diff-search-actions {
+          display: flex;
+          gap: 0.35rem;
+          align-items: center;
+        }
+
+        .diff-search-count {
+          color: var(--text-tertiary);
+          min-width: 48px;
+          text-align: center;
+          font-size: 0.85rem;
+        }
       </style>
       
       <div class="diff-controls">
@@ -274,27 +317,38 @@ export default class MultiDiffTool {
     wrapper.innerHTML = `
       <div class="diff-text-header">
         <input type="text" class="diff-text-label" placeholder="Text ${index + 1}" value="Text ${index + 1}">
-        ${this.texts.length >= this.minTexts ? '<button class="diff-remove-btn">×</button>' : ''}
+        <button class="diff-remove-btn" title="Remove text">×</button>
       </div>
       <textarea class="diff-textarea" placeholder="Paste or type your text here..."></textarea>
+      <div class="diff-search" data-state="hidden">
+        <input type="text" class="diff-search-input" placeholder="Search in this text..." />
+        <div class="diff-search-actions">
+          <button type="button" class="diff-btn diff-btn-secondary diff-search-prev">↑</button>
+          <button type="button" class="diff-btn diff-btn-secondary diff-search-next">↓</button>
+          <span class="diff-search-count">0/0</span>
+          <button type="button" class="diff-btn diff-btn-secondary diff-search-close">Close</button>
+        </div>
+      </div>
     `;
 
     const removeBtn = wrapper.querySelector('.diff-remove-btn');
     if (removeBtn) {
-      removeBtn.addEventListener('click', () => this.removeTextInput(index));
+      removeBtn.addEventListener('click', () => this.removeTextInput(wrapper));
     }
+    this.attachInlineSearch(wrapper.querySelector('.diff-textarea'));
 
     this.inputSection.appendChild(wrapper);
     this.texts.push({ wrapper, label: `Text ${index + 1}`, content: '' });
+    this.refreshRemoveButtons();
   }
 
-  removeTextInput(index) {
-    const wrapper = this.inputSection.querySelector(`[data-index="${index}"]`);
-    if (wrapper) {
-      wrapper.remove();
-      this.texts.splice(index, 1);
-      this.reindexTexts();
-    }
+  removeTextInput(indexOrWrapper) {
+    const wrapper = indexOrWrapper instanceof HTMLElement
+      ? indexOrWrapper
+      : this.inputSection.querySelector(`[data-index="${indexOrWrapper}"]`);
+    if (!wrapper) return;
+    wrapper.remove();
+    this.reindexTexts();
   }
 
   reindexTexts() {
@@ -308,6 +362,7 @@ export default class MultiDiffTool {
       }
       this.texts.push({ wrapper, label: label.value || `Text ${index + 1}`, content: '' });
     });
+    this.refreshRemoveButtons();
   }
 
   getTextData() {
@@ -434,6 +489,113 @@ export default class MultiDiffTool {
         setTimeout(() => { isScrolling = false; }, 10);
       });
     });
+  }
+
+  refreshRemoveButtons() {
+    const wrappers = this.inputSection.querySelectorAll('.diff-text-wrapper');
+    const allowRemove = wrappers.length > this.minTexts;
+    wrappers.forEach((wrapper) => {
+      const btn = wrapper.querySelector('.diff-remove-btn');
+      if (!btn) return;
+      btn.classList.toggle('is-visible', allowRemove);
+    });
+  }
+
+  attachInlineSearch(textarea) {
+    if (!textarea) return;
+    const wrapper = textarea.closest('.diff-text-wrapper');
+    if (!wrapper) return;
+    const searchBox = wrapper.querySelector('.diff-search');
+    const input = searchBox.querySelector('.diff-search-input');
+    const countLabel = searchBox.querySelector('.diff-search-count');
+    const prevBtn = searchBox.querySelector('.diff-search-prev');
+    const nextBtn = searchBox.querySelector('.diff-search-next');
+    const closeBtn = searchBox.querySelector('.diff-search-close');
+
+    let matches = [];
+    let activeIndex = -1;
+
+    const setCountLabel = () => {
+      const current = activeIndex >= 0 ? activeIndex + 1 : 0;
+      countLabel.textContent = matches.length ? `${current}/${matches.length}` : '0/0';
+    };
+
+    const updateMatches = () => {
+      const query = input.value.toLowerCase();
+      const text = textarea.value.toLowerCase();
+      matches = [];
+      activeIndex = -1;
+      if (query) {
+        let pos = text.indexOf(query);
+        while (pos !== -1) {
+          matches.push(pos);
+          pos = text.indexOf(query, pos + query.length);
+        }
+      }
+      setCountLabel();
+    };
+
+    const scrollToSelection = (ta, start) => {
+      const before = ta.value.slice(0, start);
+      const lines = before.split('\n').length;
+      const lineHeight = parseFloat(getComputedStyle(ta).lineHeight) || 20;
+      const targetScroll = Math.max(0, (lines - 1) * lineHeight - ta.clientHeight / 3);
+      ta.scrollTop = targetScroll;
+    };
+
+    const jumpTo = (direction = 1, { keepSearchFocus = false } = {}) => {
+      if (!matches.length) {
+        setCountLabel();
+        return;
+      }
+      activeIndex = (activeIndex + direction + matches.length) % matches.length;
+      const start = matches[activeIndex];
+      const end = start + input.value.length;
+      textarea.focus({ preventScroll: true });
+      textarea.setSelectionRange(start, end);
+      scrollToSelection(textarea, start);
+      if (keepSearchFocus) {
+        input.focus();
+        input.select();
+      }
+      setCountLabel();
+    };
+
+    const openSearch = () => {
+      searchBox.dataset.state = 'visible';
+      searchBox.style.display = 'flex';
+      input.focus();
+      input.select();
+      updateMatches();
+    };
+
+    const closeSearch = () => {
+      searchBox.dataset.state = 'hidden';
+      searchBox.style.display = 'none';
+      textarea.focus();
+    };
+
+    textarea.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        openSearch();
+      }
+    });
+
+    input.addEventListener('input', () => {
+      updateMatches();
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        jumpTo(1, { keepSearchFocus: true });
+      }
+    });
+
+    prevBtn.addEventListener('click', () => jumpTo(-1));
+    nextBtn.addEventListener('click', () => jumpTo(1));
+    closeBtn.addEventListener('click', () => closeSearch());
   }
 
   clearAll() {
