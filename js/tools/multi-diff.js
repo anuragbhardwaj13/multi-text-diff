@@ -32,19 +32,22 @@ export default class MultiDiffTool {
         .diff-text-wrapper {
           display: flex;
           flex-direction: column;
-          background: var(--bg-secondary);
+          background: linear-gradient(135deg, var(--glass-1), var(--glass-2));
           border: 1px solid var(--border-color);
-          border-radius: 12px;
+          border-radius: 14px;
           position: relative;
+          box-shadow: var(--shadow-sm);
+          backdrop-filter: blur(12px);
         }
         
         .diff-text-header {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          padding: 0.875rem 1.25rem;
-          background: var(--bg-tertiary);
+          padding: 0.9rem 1.1rem;
+          background: linear-gradient(135deg, var(--glass-strong), var(--glass-1));
           border-bottom: 1px solid var(--border-color);
+          backdrop-filter: blur(10px);
         }
         
         .diff-text-label {
@@ -84,16 +87,17 @@ export default class MultiDiffTool {
           padding: 1.25rem;
           border: none;
           font-family: 'SF Mono', 'Menlo', 'Monaco', 'Courier New', monospace;
-          font-size: 0.875rem;
+          font-size: 0.9rem;
           line-height: 1.6;
           resize: vertical;
           outline: none;
-          background: var(--bg-primary);
+          background: linear-gradient(145deg, var(--glass-strong), var(--glass-1));
           color: var(--text-primary);
+          border-radius: 0 0 14px 14px;
         }
         
         .diff-textarea::selection {
-          background: #fef08a;
+          background: var(--selection);
           color: inherit;
         }
         
@@ -122,9 +126,19 @@ export default class MultiDiffTool {
           color: var(--text-primary);
           border: 1px solid var(--border-color);
         }
+
+        [data-theme="dark"] .diff-btn-secondary {
+          background: linear-gradient(135deg, rgba(30, 41, 59, 0.82), rgba(15, 23, 42, 0.72));
+          color: var(--text-primary);
+          border-color: rgba(148, 163, 184, 0.28);
+        }
         
         .diff-btn-secondary:hover {
           background: var(--bg-tertiary);
+        }
+
+        [data-theme="dark"] .diff-btn-secondary:hover {
+          background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.8));
         }
         
         .diff-result-section {
@@ -135,13 +149,18 @@ export default class MultiDiffTool {
           display: flex;
           gap: 2rem;
           padding: 1.25rem;
-          background: var(--bg-secondary);
+          background: linear-gradient(135deg, var(--glass-1), var(--glass-2));
           border-radius: 10px;
           margin-bottom: 1.5rem;
           flex-wrap: wrap;
           justify-content: center;
           font-size: 0.875rem;
           border: 1px solid var(--border-color);
+        }
+
+        [data-theme="dark"] .diff-legend {
+          background: linear-gradient(135deg, rgba(30, 41, 59, 0.82), rgba(15, 23, 42, 0.72));
+          border-color: rgba(148, 163, 184, 0.24);
         }
         
         .diff-legend-item {
@@ -167,10 +186,15 @@ export default class MultiDiffTool {
         
         .diff-column {
           min-width: 300px;
-          background: var(--bg-primary);
+          background: linear-gradient(135deg, var(--glass-1), var(--glass-2));
           border: 1px solid var(--border-color);
           border-radius: 10px;
           overflow: hidden;
+        }
+
+        [data-theme="dark"] .diff-column {
+          background: linear-gradient(135deg, rgba(30, 41, 59, 0.82), rgba(15, 23, 42, 0.72));
+          border-color: rgba(148, 163, 184, 0.24);
         }
         
         .diff-column-header {
@@ -189,6 +213,10 @@ export default class MultiDiffTool {
           line-height: 1.6;
           max-height: 70vh;
           overflow-y: auto;
+        }
+
+        [data-theme="dark"] .diff-content {
+          background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.68));
         }
         
         .diff-line {

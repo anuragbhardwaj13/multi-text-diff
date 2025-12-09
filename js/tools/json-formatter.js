@@ -48,12 +48,18 @@ export default class JSONFormatterTool {
           min-height: 420px;
           padding: 1.1rem;
           border: 1px solid var(--border-color);
-          border-radius: 12px;
+          border-radius: 14px;
           font-family: 'SF Mono', monospace;
           font-size: 0.92rem;
           resize: vertical;
-          background: var(--bg-secondary);
+          background: linear-gradient(145deg, var(--glass-strong), var(--glass-1));
           color: var(--text-primary);
+          box-shadow: var(--shadow-sm);
+          backdrop-filter: blur(10px);
+        }
+        .json-editor::selection {
+          background: var(--selection);
+          color: inherit;
         }
         .json-editor::selection {
           background: #fef08a;
