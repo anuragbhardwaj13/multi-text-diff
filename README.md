@@ -1,154 +1,53 @@
-# Multi-Text Diff Tool
+# tools.anuragb.dev
 
-A minimal, clean web application for comparing multiple texts side-by-side with smart color-coded differences.
+52 developer and QA utilities in one static site. Everything runs in the browser tab: nothing is uploaded, there's no backend, and it works offline after the first visit.
 
-## Features
+**Live:** https://tools.anuragb.dev
 
-- **Compare 2-10 texts simultaneously** - Add as many texts as you need (up to 10)
-- **Side-by-side comparison** - Clear visual layout like vim's diff mode
-- **Smart color coding**:
-  - 🟢 Green: Common lines (present in all texts)
-  - 🟡 Yellow: Unique lines (present in only one text)
-  - 🔵 Blue: Partial matches (present in some texts)
-  - ⚪ Gray: Empty/not present
-- **Synchronized scrolling** - All columns scroll together
-- **Minimal UI** - Clean, distraction-free interface
-- **No backend required** - Runs entirely in your browser
+## What's in it
 
-## Usage
+| Category | Tools |
+|---|---|
+| Logs & Debugging | Log Viewer, JSON Lines Viewer, Filter Lines (grep), Stack Trace Formatter, Escape / Unescape, Invisible Character Finder |
+| JSON & Data | JSON Formatter, JSON Query, JSON Diff, JSON → Types (TS / Kotlin / Java / Go), JSON ↔ YAML, CSV ↔ JSON, JSON Stringify / Parse |
+| Text | Word & Character Counter, Multi-Text Diff, Text Diff, Case Converter, Line Tools, List Formatter, Find & Replace, Extract Data, Slugify, Markdown Preview |
+| Encode & Decode | Base64 Text, Base64 ↔ File, URL Encode / Decode, JWT Decoder, Hash Generator, HTML Entities, Unicode Inspector, Text ↔ Hex / Binary, Gzip / Deflate |
+| Convert & Format | Timestamp Converter, Time Zone Converter, Number Base, SQL Formatter, XML Formatter, Color Converter, Data Size Converter, cURL Converter |
+| Generate & Test Data | UUID Generator, Test Data Generator, Password & Random String, Boundary String Generator, Luhn / Test Card Numbers, Lorem Ipsum |
+| Web & Reference | Regex Tester, URL & Query Parser, HTTP Status Codes, Cron Explainer, User-Agent Parser, Chmod Calculator |
 
-1. Open `index.html` in your web browser
-2. Start with 2 text areas (add more with the "+ Add Text" button)
-3. Paste or type your texts
-4. Click "Compare" to see the side-by-side diff
-5. Scroll through synchronized results
+Search with <kbd>⌘K</kbd> or <kbd>/</kbd>. Star tools to pin them to the sidebar. Every tool has its own link (`/#/jwt`, `/#/log-viewer`, …) and remembers your last input in `localStorage`.
 
-## Quick Start
+## Run locally
+
+No build step. Any static server works:
 
 ```bash
-# Open the app locally
-cd /Users/anuragbhardwaj/Developer/multi-text-diff
-open index.html
-```
-
-## Deployment Options
-
-### Option 1: GitHub Pages (Recommended - Free & Easy)
-
-1. Create a new GitHub repository:
-```bash
-cd /Users/anuragbhardwaj/Developer/multi-text-diff
-git init
-git add .
-git commit -m "Initial commit: Multi-text diff tool"
-git branch -M main
-git remote add origin https://github.com/yourusername/multi-text-diff.git
-git push -u origin main
-```
-
-2. Go to your repository on GitHub
-3. Click Settings → Pages
-4. Under "Source", select "Deploy from main branch"
-5. Your site will be live at `https://yourusername.github.io/multi-text-diff`
-
-### Option 2: Netlify (Free - Drag & Drop)
-
-1. Go to [netlify.com](https://netlify.com) and sign up
-2. Click "Add new site" → "Deploy manually"
-3. Drag and drop the `multi-text-diff` folder
-4. Get instant URL like `https://your-site.netlify.app`
-5. Optional: Configure custom domain in site settings
-
-### Option 3: Vercel (Free)
-
-1. Install Vercel CLI:
-```bash
-npm install -g vercel
-```
-
-2. Deploy:
-```bash
-cd /Users/anuragbhardwaj/Developer/multi-text-diff
-vercel
-```
-
-3. Follow prompts, get instant deployment URL
-
-### Option 4: Local Usage
-
-Simply open `index.html` in any modern web browser. No server needed!
-
-```bash
-# macOS
-open index.html
-
-# Or use Python's built-in server for cleaner URLs
 python3 -m http.server 8000
-# Then visit: http://localhost:8000
+# open http://localhost:8000
 ```
 
-## Files Structure
+(ES modules don't load from `file://`, so opening `index.html` directly won't work.)
+
+## Layout
 
 ```
-multi-text-diff/
-├── index.html      # Main HTML structure
-├── styles.css      # Minimal, clean styling
-├── app.js          # UI logic and event handling
-├── diff.js         # Comparison algorithm
-└── README.md       # This file
+index.html            shell: sidebar, top bar, ⌘K palette
+css/app.css           all styles, light + dark
+js/app.js             hash router, sidebar, palette, favourites, theme
+js/registry.js        list of tools (id, category, module, keywords)
+js/ui.js              DOM helpers + transform(): input → options → output
+js/tools/*.js         tools, grouped by category; each export renders one tool
+js/vendor/js-yaml.mjs js-yaml 4.x (MIT), the only dependency
+sw.js                 offline cache — bump CACHE when shipping changes
 ```
 
-## Browser Compatibility
+### Adding a tool
 
-Works on all modern browsers:
-- Chrome/Edge (latest)
-- Firefox (latest)
-- Safari (latest)
-- Mobile browsers
+1. Add an entry to `TOOLS` in `js/registry.js`.
+2. Export a function `(el, ctx) => void` from the matching file in `js/tools/`. For input → output tools, `transform(el, ctx, { options, run })` from `ui.js` gives you panes, copy/download, file drop and persistence for free.
+3. Add the file to `CORE` in `sw.js` if it's new, and bump `CACHE`.
 
-## Technical Details
+## Deploy
 
-- Pure vanilla JavaScript (no frameworks)
-- No build process required
-- No external dependencies
-- Lightweight (~20KB total)
-- Privacy-friendly (all processing happens in browser)
-- No data sent to any server
-
-## How It Works
-
-1. **Input Phase**: Users add text areas and paste content
-2. **Comparison**: Line-by-line diff algorithm identifies:
-   - Lines present in all texts (common)
-   - Lines present in only one text (unique)
-   - Lines present in some texts (partial)
-3. **Display**: Side-by-side view with color coding and synchronized scrolling
-
-## Tips
-
-- You can rename each text area by clicking the label at the top
-- Remove texts you don't need with the × button
-- Use "Clear All" to reset all text areas at once
-- "Back to Edit" lets you modify texts and re-compare
-
-## Customization
-
-To change colors, edit the CSS variables in `styles.css`:
-
-```css
-:root {
-    --common: #f0fdf4;        /* Green for common lines */
-    --unique: #fef3c7;        /* Yellow for unique lines */
-    --modified: #dbeafe;      /* Blue for partial matches */
-    --empty: #f9fafb;         /* Gray for empty cells */
-}
-```
-
-## License
-
-MIT License - Feel free to use and modify as needed.
-
-## Support
-
-For issues or feature requests, feel free to modify the code or reach out!
-
+GitHub Pages serves `main` from the repo root. The `CNAME` file sets the custom domain; DNS needs a `CNAME` record `tools → anuragbhardwaj13.github.io`.
