@@ -65,7 +65,7 @@ function renderHome(catId) {
   favBtn.hidden = linkBtn.hidden = true;
   const cat = CATEGORIES.find((c) => c.id === catId);
   crumbs.replaceChildren(cat ? h("span", {}, h("a", { href: "#/" }, "All tools"), h("span", { class: "sep" }, "/"), cat.name) : h("span", {}, "All tools"));
-  document.title = cat ? `${cat.name} — Tools` : "Tools — dev & QA utilities that run in your browser";
+  document.title = cat ? `${cat.name} — Tools` : "Tools — debugging tools for everyone, right in your browser";
 
   const filter = h("input", { class: "home-filter", type: "search", placeholder: `Filter ${TOOLS.length} tools…`, autocomplete: "off" });
   const body = h("div", { class: "home-body" });
@@ -100,12 +100,12 @@ function renderHome(catId) {
     h("div", { class: "home" },
       cat ? h("header", { class: "home-head" }, h("h1", {}, cat.name)) :
         h("header", { class: "home-head" },
-          h("h1", {}, "Developer & QA tools", h("br"), h("span", { class: "dim" }, "that never leave your browser.")),
+          h("h1", {}, "Debugging tools for everyone", h("br"), h("span", { class: "dim" }, "right in your browser.")),
           h("p", { class: "lede" },
-            `${TOOLS.length} utilities for reading logs, poking at JSON and APIs, encoding, diffing and making test data. `,
-            "No sign-up, no uploads, works offline — safe for production logs and tokens."),
+            `${TOOLS.length} tools for working out what went wrong: read logs, compare text, check links, convert times and colours, clean up data. `,
+            "No sign-up, no uploads, works offline. Your logs and customer data stay on your device."),
           h("ul", { class: "quick" },
-            ["log-viewer", "json-formatter", "text-diff", "jwt", "base64", "timestamp", "regex", "fake-data"].map((id) => {
+            ["log-viewer", "text-diff", "json-formatter", "timestamp", "url-parser", "extract", "color", "fake-data"].map((id) => {
               const t = byId.get(id);
               return h("li", {}, h("a", { href: `#/${id}` }, t.name));
             }))),

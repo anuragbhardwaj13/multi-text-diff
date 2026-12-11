@@ -153,7 +153,7 @@ export const TOOLS = [
     desc: "Secure random passwords, tokens and keys, with entropy.",
     keys: "password random string token secret key generator" },
   { id: "boundary", cat: "generate", file: "generate", fn: "boundary", name: "Boundary String Generator",
-    desc: "Exact-length strings, edge-case inputs and special characters for QA.",
+    desc: "Exact-length strings, edge-case inputs and special characters for testing forms.",
     keys: "boundary length string max length test qa edge cases xss sql injection unicode" },
   { id: "card", cat: "generate", file: "generate", fn: "card", name: "Luhn / Test Card Numbers",
     desc: "Validate card numbers and list public sandbox test cards.",

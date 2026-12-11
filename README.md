@@ -1,6 +1,6 @@
 # tools.anuragb.dev
 
-52 developer and QA utilities in one static site. Everything runs in the browser tab: nothing is uploaded, there's no backend, and it works offline after the first visit.
+52 debugging tools in one static site, for anyone who has to work out what went wrong: developers, QA, support, design, product. Everything runs in the browser tab: nothing is uploaded, there's no backend, and it works offline after the first visit.
 
 **Live:** https://tools.anuragb.dev
 
