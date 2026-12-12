@@ -1,9 +1,9 @@
 // Offline support: serve from cache, refresh the cache in the background.
-const CACHE = "tools-v2";
+const CACHE = "tools-v3";
 const CORE = [
   "./", "index.html", "css/app.css", "js/app.js", "js/registry.js", "js/ui.js",
   "js/tools/logs.js", "js/tools/json.js", "js/tools/text.js", "js/tools/encode.js", "js/tools/convert.js",
-  "js/tools/generate.js", "js/tools/web.js", "js/tools/multi-diff.js", "js/tools/diff.js", "js/vendor/js-yaml.mjs",
+  "js/tools/generate.js", "js/tools/web.js", "js/tools/triage.js", "js/tools/report.js", "js/tools/images.js", "js/tools/multi-diff.js", "js/tools/diff.js", "js/vendor/js-yaml.mjs",
   "assets/icon.svg", "manifest.webmanifest",
 ];
 

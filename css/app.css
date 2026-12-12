@@ -382,6 +382,33 @@ mark.cur { outline: 2px solid var(--accent); }
 /* Swatch */
 .swatch { height: 120px; border-radius: var(--r); border: 1px solid var(--line); display: grid; place-items: center; font: 600 18px var(--mono); }
 
+/* Drop zones, screenshots, forms */
+.dropzone { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; padding: 34px 16px; margin-bottom: 12px; border: 1.5px dashed var(--line-strong); border-radius: var(--r); background: var(--panel); text-align: center; }
+.dropzone.slim { padding: 8px 12px; }
+.dropzone.drop { border-color: var(--accent); background: var(--accent-soft); }
+.dropzone:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.dropzone[role="application"] { flex-direction: column; min-height: 180px; cursor: pointer; }
+.keybig { font: 600 clamp(20px, 4vw, 34px) var(--mono); letter-spacing: -0.03em; }
+.shot-wrap { position: relative; margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--sunk); text-align: center; }
+canvas.shot { max-width: 100%; max-height: 78vh; cursor: crosshair; touch-action: none; background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 16px 16px; }
+.shot-text { position: absolute; min-width: 180px; z-index: 2; }
+.preview { max-width: 100%; max-height: 70vh; }
+.thumb { flex-basis: 100%; }
+.thumb:empty { display: none; }
+.thumb img { display: block; max-width: 100%; max-height: 110px; margin: 0 auto 4px; }
+.colorpick { width: 34px; height: 30px; padding: 0; border: 0; background: none; }
+canvas.qr { width: min(100%, 320px); image-rendering: pixelated; border-radius: var(--r); }
+.contrast-demo { display: grid; gap: 6px; padding: 28px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: var(--r); }
+.contrast-demo b { font-size: 24px; }
+.formcol { display: grid; gap: 12px; }
+.formcol label, .formcol label > span { display: block; }
+.formcol .opt-label { display: block; margin-bottom: 4px; font-size: 13px; color: var(--muted); white-space: normal; }
+.formcol .field { width: 100%; font: 14px/1.5 var(--sans); }
+.formcol textarea.field { height: auto; padding: 6px 8px; resize: vertical; }
+.seg { flex-wrap: wrap; }
+.linkish { border: 0; padding: 0; background: none; color: var(--info); font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.linkish:hover { text-decoration: underline; }
+
 /* Palette */
 .palette {
   width: min(560px, calc(100vw - 32px)); margin: 12vh auto auto; padding: 0;

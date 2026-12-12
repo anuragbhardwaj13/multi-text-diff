@@ -102,10 +102,10 @@ function renderHome(catId) {
         h("header", { class: "home-head" },
           h("h1", {}, "Debugging tools for everyone", h("br"), h("span", { class: "dim" }, "right in your browser.")),
           h("p", { class: "lede" },
-            `${TOOLS.length} tools for working out what went wrong: read logs, compare text, check links, convert times and colours, clean up data. `,
+            `${TOOLS.length} tools for working out what went wrong: read logs, mark up screenshots, hide private data, compare text, convert times. `,
             "No sign-up, no uploads, works offline. Your logs and customer data stay on your device."),
           h("ul", { class: "quick" },
-            ["log-viewer", "text-diff", "json-formatter", "timestamp", "url-parser", "extract", "color", "fake-data"].map((id) => {
+            ["annotate", "redact", "error-summary", "bug-report", "log-viewer", "text-diff", "json-formatter", "timestamp"].map((id) => {
               const t = byId.get(id);
               return h("li", {}, h("a", { href: `#/${id}` }, t.name));
             }))),

@@ -1,6 +1,6 @@
 # tools.anuragb.dev
 
-52 debugging tools in one static site, for anyone who has to work out what went wrong: developers, QA, support, design, product. Everything runs in the browser tab: nothing is uploaded, there's no backend, and it works offline after the first visit.
+64 debugging tools in one static site, for anyone who has to work out what went wrong: developers, QA, support, design, product. Everything runs in the browser tab: nothing is uploaded, there's no backend, and it works offline after the first visit.
 
 **Live:** https://tools.anuragb.dev
 
@@ -8,11 +8,13 @@
 
 | Category | Tools |
 |---|---|
-| Logs & Debugging | Log Viewer, JSON Lines Viewer, Filter Lines (grep), Stack Trace Formatter, Escape / Unescape, Invisible Character Finder |
+| Logs & Debugging | Log Viewer, Error Summary, HAR Viewer, JSON Lines Viewer, Filter Lines (grep), Stack Trace Formatter, Escape / Unescape, Invisible Character Finder |
+| Report & Share | Bug Report Builder, Hide Sensitive Data, My Device Info, QR Code, Keyboard Tester |
+| Images & Design | Mark Up Screenshot, Image Compare, Resize & Compress Image, Contrast Checker, Color Converter |
 | JSON & Data | JSON Formatter, JSON Query, JSON Diff, JSON → Types (TS / Kotlin / Java / Go), JSON ↔ YAML, CSV ↔ JSON, JSON Stringify / Parse |
 | Text | Word & Character Counter, Multi-Text Diff, Text Diff, Case Converter, Line Tools, List Formatter, Find & Replace, Extract Data, Slugify, Markdown Preview |
 | Encode & Decode | Base64 Text, Base64 ↔ File, URL Encode / Decode, JWT Decoder, Hash Generator, HTML Entities, Unicode Inspector, Text ↔ Hex / Binary, Gzip / Deflate |
-| Convert & Format | Timestamp Converter, Time Zone Converter, Number Base, SQL Formatter, XML Formatter, Color Converter, Data Size Converter, cURL Converter |
+| Convert & Format | Timestamp Converter, Time Difference, Time Zone Converter, Number Base, SQL Formatter, XML Formatter, Data Size Converter, cURL Converter |
 | Generate & Test Data | UUID Generator, Test Data Generator, Password & Random String, Boundary String Generator, Luhn / Test Card Numbers, Lorem Ipsum |
 | Web & Reference | Regex Tester, URL & Query Parser, HTTP Status Codes, Cron Explainer, User-Agent Parser, Chmod Calculator |
 

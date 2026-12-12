@@ -7,7 +7,7 @@ const LEVEL_MAP = {
   fatal: "error", critical: "error", crit: "error", error: "error", err: "error", severe: "error",
   warning: "warn", warn: "warn", notice: "info", info: "info", debug: "debug", dbg: "debug", trace: "trace", verbose: "trace",
 };
-const TS_RE = /^\[?(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:[.,]\d+)?(?:Z|[+-]\d{2}:?\d{2})?|\d{2}:\d{2}:\d{2}(?:[.,]\d+)?|[A-Z][a-z]{2} +\d+ \d{2}:\d{2}:\d{2})\]?/;
+export const TS_RE = /^\[?(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:[.,]\d+)?(?:Z|[+-]\d{2}:?\d{2})?|\d{2}:\d{2}:\d{2}(?:[.,]\d+)?|[A-Z][a-z]{2} +\d+ \d{2}:\d{2}:\d{2})\]?/;
 const CONT_RE = /^(\s+\S|\s*at\s|Caused by:|\s*\.\.\. \d+ (more|common frames)|Traceback|\s*File ")/;
 
 export function levelOf(line) {
@@ -23,7 +23,7 @@ export function levelOf(line) {
 }
 const pinoLevel = (n) => (n >= 50 ? "error" : n >= 40 ? "warn" : n >= 30 ? "info" : n >= 20 ? "debug" : "trace");
 
-function parseEntries(text) {
+export function parseEntries(text) {
   const lines = text.replace(/\r\n?/g, "\n").split("\n");
   if (lines.length && lines[lines.length - 1] === "") lines.pop();
   const entries = [];
